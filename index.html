@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>体格差シミュレーター一覧</title>
+<meta name="description" content="2人の身長を入力して、身長差・体格差を場面ごとに比較できます。">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -11,6 +12,7 @@
 *{box-sizing:border-box}
 body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:12px 10px 80px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
 header{text-align:center;margin-bottom:8px;width:100%}
+.site-intro{font-size:.72rem;line-height:1.35;color:#8c7b6a;margin-top:5px}
 h1{font-weight:700;font-size:clamp(1rem,4.5vw,1.4rem);margin:0 auto;position:relative;display:inline-block;padding:0 22px;white-space:nowrap;z-index:1}
 h1::after{content:'♡';position:absolute;right:0;top:-3px;color:#f2a65a;font-size:.95rem;transform:rotate(12deg)}
 h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7px;background:#ffcc3359;border-radius:999px;z-index:-1}
@@ -44,7 +46,7 @@ h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7
 </style>
 </head>
 <body>
-<header><h1>体格差シミュレーター一覧</h1></header>
+<header><h1>体格差シミュレーター一覧</h1><div class="site-intro">2人の身長を入力して、身長差・体格差を場面ごとに比較できます。</div></header>
 <div class="info-container">
 <div class="rule-text">スクショ投稿や加工、トレース等はご自由にお楽しみください。<br><span class="warning">※営利目的や商用利用はご遠慮ください。</span></div>
 <div class="notice-text">新しいツールも準備ができ次第、順次追加予定です。<br>ご意見・ご感想などはマシュマロやDMまでお寄せください。</div>
