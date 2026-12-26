@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>体格差シミュレーター一覧</title>
 <meta name="description" content="2人の身長を入力して、身長差・体格差を場面ごとに比較できます。">
 <meta name="application-name" content="体格差シミュレーター">
@@ -24,6 +24,7 @@
 <link rel="apple-touch-icon" sizes="512x512" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
+        html, body, button, input, select, a { touch-action: manipulation; }
 *{box-sizing:border-box}
 body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:12px 10px 80px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
 header{text-align:center;margin-bottom:8px;width:100%}
@@ -171,5 +172,22 @@ updateHint();
 </script>
 <script src="https://qwertyaz111.github.io/thumbs.js?v=20261226-1754"></script>
 <script src="https://qwertyaz111.github.io/lang-banner.js?v=20261209"></script>
+<script>
+// ダブルタップ拡大だけ止める（ピンチ拡大はそのまま）
+(function () {
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function (e) {
+    const now = Date.now();
+    const t = e.target;
+    const isField = t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA');
+    if (!isField && now - lastTouchEnd <= 350) {
+      e.preventDefault();
+      const btn = t && t.closest ? t.closest('button') : null;
+      if (btn) btn.click();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+})();
+</script>
 </body>
 </html>
